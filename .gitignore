@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg-info/
+.Python
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Data files that should not be version controlled
+/data/*.csv
+/data/*.md
+
+# Assessment specific files
+AIML_Assessment_Your_Name_August_2025.md
+System Architecture for Real-time Sensor Data Processing - visual selection.png

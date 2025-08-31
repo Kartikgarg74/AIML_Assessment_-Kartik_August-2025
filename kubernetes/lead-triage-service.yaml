@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: lead-triage-service
+  labels:
+    app: lead-triage-service
+spec:
+  selector:
+    app: lead-triage-service
+  ports:
+    - protocol: TCP
+      port: 50051
+      targetPort: 50051

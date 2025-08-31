@@ -1,0 +1,11 @@
+oauth2:
+  issuer_url: "https://auth.purplemerit.com"
+  client_id: "multi-agent-marketing"
+  client_secret: "${OAUTH_CLIENT_SECRET}"
+  scopes:
+    - "campaigns:read"
+    - "campaigns:write"
+    - "leads:read"
+    - "leads:write"
+    - "analytics:read"
+    - "consolidate" # Based on your MCP resource access data

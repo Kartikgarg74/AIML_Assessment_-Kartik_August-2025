@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: engagement-service
+  labels:
+    app: engagement-service
+spec:
+  selector:
+    app: engagement-service
+  ports:
+    - protocol: TCP
+      port: 50052
+      targetPort: 50052

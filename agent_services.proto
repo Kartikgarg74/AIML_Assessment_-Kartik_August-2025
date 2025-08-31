@@ -1,0 +1,97 @@
+syntax = "proto3";
+
+message LeadRequest {
+  string lead_id = 1;
+}
+
+message LeadResponse {
+  string lead_id = 1;
+  string triage_category = 2;
+  string segment = 3;
+  string assigned_agent = 4;
+}
+
+message ScoreRequest {
+  string lead_id = 1;
+}
+
+message ScoreResponse {
+  string lead_id = 1;
+  double score = 2;
+}
+
+message SegmentRequest {
+  string lead_id = 1;
+}
+
+message SegmentResponse {
+  string lead_id = 1;
+  string segment = 2;
+}
+
+message VariantRequest {
+  string user_id = 1;
+}
+
+message VariantResponse {
+  string variant_id = 1;
+}
+
+message ContentRequest {
+  string user_id = 1;
+  string context = 2;
+}
+
+message ContentResponse {
+  string personalized_content = 1;
+}
+
+message CampaignRequest {
+  string campaign_id = 1;
+}
+
+message CampaignResponse {
+  string status = 1;
+}
+
+message BudgetRequest {
+  string campaign_id = 1;
+}
+
+message BudgetResponse {
+  double optimized_budget = 1;
+}
+
+message AnalyticsRequest {
+  string report_id = 1;
+}
+
+message AnalyticsResponse {
+  string analytics_data = 1;
+}
+
+message ActionRequest {
+  string action_id = 1;
+}
+
+message ActionResponse {
+  string recommendation = 1;
+}
+
+service LeadTriageService {
+  rpc ProcessLead(LeadRequest) returns (LeadResponse);
+  rpc ScoreLead(ScoreRequest) returns (ScoreResponse);
+  rpc SegmentLead(SegmentRequest) returns (SegmentResponse);
+}
+
+service EngagementService {
+  rpc SelectVariant(VariantRequest) returns (VariantResponse);
+  rpc PersonalizeContent(ContentRequest) returns (ContentResponse);
+  rpc OrchestrateCampaign(CampaignRequest) returns (CampaignResponse);
+}
+
+service CampaignOptimizationService {
+  rpc OptimizeBudget(BudgetRequest) returns (BudgetResponse);
+  rpc AnalyzePerformance(AnalyticsRequest) returns (AnalyticsResponse);
+  rpc RecommendActions(ActionRequest) returns (ActionResponse);
+}

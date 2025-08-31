@@ -1,0 +1,118 @@
+# config/production.yaml
+
+# Application Settings
+app:
+  name: "AI Agent Platform"
+  environment: "production"
+  log_level: "INFO"
+  debug_mode: false
+
+# Kafka Configuration
+kafka:
+  bootstrap_servers: "kafka1.example.com:9092,kafka2.example.com:9092,kafka3.example.com:9092"
+  topics:
+    lead_qualified_events:
+      name: "lead-qualified-events"
+      partitions: 12
+      replication_factor: 3
+    interaction_complete_events:
+      name: "interaction-complete-events"
+      partitions: 12
+      replication_factor: 3
+  consumer_group_id: "ai_agent_group"
+  producer_client_id: "ai_agent_producer"
+
+# Redis Configuration (Short-Term Memory)
+redis:
+  host: "redis-cluster.example.com"
+  port: 6379
+  password: "${REDIS_PASSWORD}" # Environment variable for sensitive info
+  db: 0
+  ttl_seconds: 3600 # Time-to-live for conversation context
+
+# PostgreSQL Configuration (Long-Term Memory)
+postgresql:
+  host: "pg-primary.example.com"
+  port: 5432
+  database: "ai_agent_ltm"
+  user: "${POSTGRES_USER}"
+  password: "${POSTGRES_PASSWORD}"
+  min_connections: 5
+  max_connections: 20
+  pool_timeout: 300
+
+# MongoDB Configuration (Episodic Memory)
+mongodb:
+  host: "mongodb-replica.example.com"
+  port: 27017
+  database: "ai_agent_em"
+  username: "${MONGO_USER}"
+  password: "${MONGO_PASSWORD}"
+  auth_source: "admin"
+
+# Neo4j Configuration (Semantic Memory)
+neo4j:
+  uri: "bolt://neo4j.example.com:7687"
+  username: "${NEO4J_USER}"
+  password: "${NEO4J_PASSWORD}"
+
+# MCP Server Configuration
+mcp_server:
+  host: "0.0.0.0"
+  port: 8080
+  websocket_path: "/ws"
+
+# JSON-RPC Transport Configuration
+jsonrpc_transport:
+  default_timeout_seconds: 10
+  retry_attempts: 3
+  backoff_factor: 0.5
+
+# Health Check Configuration
+health_checks:
+  interval_seconds: 30
+  endpoints:
+    - name: "kafka_connectivity"
+      type: "kafka"
+      topic: "health-check-topic"
+    - name: "redis_connectivity"
+      type: "redis"
+    - name: "postgresql_connectivity"
+      type: "postgresql"
+    - name: "mongodb_connectivity"
+      type: "mongodb"
+    - name: "neo4j_connectivity"
+      type: "neo4j"
+
+# Circuit Breaker Configuration
+circuit_breaker:
+  failure_threshold: 5
+  recovery_timeout_seconds: 30
+  detection_interval_seconds: 10
+
+# Metrics Configuration
+metrics:
+  enabled: true
+  exporter_type: "prometheus" # or "datadog", "grafana"
+  prometheus_port: 9090
+  # datadog_api_key: "${DATADOG_API_KEY}"
+
+# Memory Consolidator Configuration
+memory_consolidator:
+  consolidation_interval_minutes: 60
+  batch_size: 100
+  retry_attempts: 5
+  retry_delay_seconds: 5
+
+# Agent Specific Configurations (Examples)
+lead_triage_agent:
+  model_endpoint: "http://ai-models.example.com/triage"
+  threshold: 0.75
+
+engagement_agent:
+  model_endpoint: "http://ai-models.example.com/engagement"
+  max_retries: 3
+
+campaign_optimization_agent:
+  model_endpoint: "http://ai-models.example.com/campaign_opt"
+  optimization_frequency_hours: 24

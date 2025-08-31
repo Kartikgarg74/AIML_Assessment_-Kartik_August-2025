@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: campaign-optimization-service
+  labels:
+    app: campaign-optimization-service
+spec:
+  selector:
+    app: campaign-optimization-service
+  ports:
+    - protocol: TCP
+      port: 50053
+      targetPort: 50053
