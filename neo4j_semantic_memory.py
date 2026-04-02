@@ -78,9 +78,12 @@ if __name__ == "__main__":
     # Example using Docker:
     # docker run --name some-neo4j -p 7474:7474 -p 7687:7687 -e NEO4J_AUTH=neo4j/password -d neo4j
 
-    uri = "bolt://localhost:7687"
-    user = "neo4j"
-    password = "password"
+    import os
+    uri = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+    user = os.getenv("NEO4J_USER", "neo4j")
+    password = os.getenv("NEO4J_PASSWORD")
+    if not password:
+        raise ValueError("NEO4J_PASSWORD environment variable is required")
 
     sm = None
     try:

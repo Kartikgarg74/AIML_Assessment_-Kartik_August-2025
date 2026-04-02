@@ -115,17 +115,21 @@ class EngagementAgent:
                 logger.error(f"Error orchestrating channel for lead {lead_id} via {channel}: {e}")
                 raise
 
+    VALID_OUTCOMES = {'conversion', 'click', 'open', 'bounce', 'unsubscribe'}
+
     async def track_outcome(self, interaction_id: str, outcome_type: str) -> bool:
         self.metrics.requests_total.labels(agent='EngagementAgent', method='track_outcome').inc()
         with self.metrics.request_duration.labels(agent='EngagementAgent', method='track_outcome').time():
             try:
-                # In a real scenario, this would update a database (e.g., MongoDB for event tracking)
-                # For now, simulate inserting into an 'interactions' collection
+                # Validate outcome_type to prevent injection
+                if outcome_type not in self.VALID_OUTCOMES:
+                    raise ValueError(f"Invalid outcome_type: {outcome_type}")
+
                 async with self.db_pools.get_pool('mongodb').acquire() as client:
                     db = client.get_database('engagement_db')
                     interactions_collection = db.get_collection('interactions')
                     await interactions_collection.insert_one({
-                        'interaction_id': interaction_id,
+                        'interaction_id': str(interaction_id),
                         'outcome_type': outcome_type,
                         'timestamp': self.metrics.get_current_timestamp()
                     })
@@ -163,36 +167,6 @@ class EngagementAgent:
                 self.metrics.errors_total.labels(agent='EngagementAgent', method='engage_lead').inc()
                 logger.error(f"Error engaging lead {lead_id} for campaign {campaign_id}: {e}")
                 raise
-
-async def main():
-    # Initialize database connection pools
-    db_pools = DatabaseConnectionPools()
-    await db_pools.initialize_pools()
-
-    # Initialize metrics collector
-    metrics_collector = MetricsCollector()
-
-    redis_conf = {"host": "localhost", "port": 6379, "db": 0}
-
-    ea = EngagementAgent(db_pools, metrics_collector, redis_conf)
-    
-    # Test with a lead engagement
-    lead_to_engage = 'L0000001'
-    campaign_to_run = 'CAMP001'
-    channel_to_use = 'Email'
-    result = await ea.engage_lead(lead_to_engage, campaign_to_run, channel_to_use)
-    logger.info(f"Engagement Result: {result}")
-
-    lead_to_engage = 'L0000002'
-    campaign_to_run = 'CAMP002'
-    channel_to_use = 'SMS'
-    result = await ea.engage_lead(lead_to_engage, campaign_to_run, channel_to_use)
-    logger.info(f"Engagement Result: {result}")
-
-    async def close(self):
-        logger.info("Closing EngagementAgent database pools...")
-        await self.db_pools.close_pools()
-        logger.info("EngagementAgent database pools closed.")
 
 async def main():
     # Initialize database connection pools

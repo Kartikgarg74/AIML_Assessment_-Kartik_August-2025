@@ -35,6 +35,10 @@ class IntegrationTest(unittest.TestCase):
         # cls.lead_triage_server.start()
 
         # Establish gRPC channel connections
+        # NOTE: insecure_channel is for testing only. Production must use secure_channel with mTLS.
+        if os.getenv("ENVIRONMENT") == "production":
+            raise RuntimeError("Integration tests must NOT run against production with insecure channels")
+
         cls.lead_triage_channel = grpc.insecure_channel('localhost:50051')
         cls.lead_triage_stub = lead_triage_pb2_grpc.LeadTriageServiceStub(cls.lead_triage_channel)
 

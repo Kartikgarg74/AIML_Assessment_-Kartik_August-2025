@@ -1,5 +1,6 @@
 # postgresql_long_term_memory.py
 
+import os
 import psycopg2
 from psycopg2 import Error
 
@@ -197,12 +198,14 @@ if __name__ == "__main__":
     # GRANT ALL PRIVILEGES ON DATABASE marketing_db TO marketing_user;
 
     db_config = {
-        "dbname": "marketing_db",
-        "user": "marketing_user",
-        "password": "password",
-        "host": "localhost",
-        "port": 5432
+        "dbname": os.getenv("PG_DBNAME", "marketing_db"),
+        "user": os.getenv("PG_USER", "marketing_user"),
+        "password": os.getenv("PG_PASSWORD"),
+        "host": os.getenv("PG_HOST", "localhost"),
+        "port": int(os.getenv("PG_PORT", "5432"))
     }
+    if not db_config["password"]:
+        raise ValueError("PG_PASSWORD environment variable is required")
 
     ltm = PostgreSQLLongTermMemory(**db_config)
 

@@ -25,8 +25,12 @@ class CacheManager:
                 cached_data = self.redis_client.get(cache_key)
 
                 if cached_data:
-                    logging.info(f"Cache hit for {cache_key}")
-                    return json.loads(cached_data)
+                    try:
+                        logging.info(f"Cache hit for {cache_key}")
+                        return json.loads(cached_data)
+                    except json.JSONDecodeError:
+                        logging.warning(f"Corrupted cache for {cache_key}, treating as miss")
+                        self.redis_client.delete(cache_key)
 
                 result = await func(instance, *args, **kwargs)
                 if result is not None:
@@ -63,7 +67,6 @@ class LeadTriageAgent:
         self.conversations_data = await self.pg_client.fetch_conversations()
         logging.info("Data loaded.")
 
-    @self.metrics.track_requests(agent_name="LeadTriageAgent", method_name="_train_model")
     async def _train_model(self):
         logging.info("Training triage model...")
         # For demonstration, let's create dummy features and target from loaded data

@@ -139,21 +139,6 @@ class CampaignOptimizationAgent:
                 if analytics:
                     if analytics['ctr'] < 2.0:
                         logger.warning(f"ALERT: CTR for campaign {campaign_id} is below 2% ({analytics['ctr']:.2f}%).")
-                    if analytics['roas'] < 1.0:
-                        logger.warning(f"ALERT: ROAS for campaign {campaign_id} is below 1.0 ({analytics['roas']:.2f}).")
-            except Exception as e:
-                self.metrics.errors_total.labels(agent='CampaignOptimizationAgent', method='performance_monitoring').inc()
-                logger.error(f"Error monitoring performance for campaign {campaign_id}: {e}")
-                raise
-
-    async def performance_monitoring(self, campaign_id: str):
-        self.metrics.requests_total.labels(agent='CampaignOptimizationAgent', method='performance_monitoring').inc()
-        with self.metrics.request_duration.labels(agent='CampaignOptimizationAgent', method='performance_monitoring').time():
-            try:
-                analytics = await self.real_time_analytics(campaign_id)
-                if analytics:
-                    if analytics['ctr'] < 2.0:
-                        logger.warning(f"ALERT: CTR for campaign {campaign_id} is below 2% ({analytics['ctr']:.2f}%).")
                         await self.event_bus.publish_performance_alert(
                             metric='CTR',
                             value=analytics['ctr'],
