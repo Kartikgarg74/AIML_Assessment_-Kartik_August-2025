@@ -4,7 +4,6 @@ from kafka import KafkaProducer, KafkaConsumer
 from kafka.errors import KafkaError
 import json
 import logging
-import logging
 from log_config import configure_logging
 
 # Configure logging

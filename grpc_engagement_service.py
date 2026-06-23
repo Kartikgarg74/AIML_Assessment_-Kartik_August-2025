@@ -1,7 +1,6 @@
 import functools
 import logging
 import yaml
-import pathlib
 
 import grpc
 
@@ -9,10 +8,6 @@ from concurrent import futures
 
 import agent_services_pb2
 import agent_services_pb2_grpc
-
-# RabbitMQ
-import pika
-import json
 
 from metrics_collector import MetricsCollector
 from tls_config import TLSConfig
